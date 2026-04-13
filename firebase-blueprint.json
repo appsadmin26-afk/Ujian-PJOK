@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "Result": {
+      "title": "Exam Result",
+      "description": "Final score and details of a completed exam.",
+      "type": "object",
+      "properties": {
+        "student_name": { "type": "string" },
+        "tingkat": { "type": "string", "enum": ["VII", "VIII", "IX"] },
+        "kelas": { "type": "string" },
+        "score": { "type": "number" },
+        "correct_count": { "type": "number" },
+        "total_questions": { "type": "number" },
+        "packet": { "type": "string" },
+        "submitted_at": { "type": "string", "format": "date-time" },
+        "answers_json": { "type": "string" },
+        "status": { "type": "string", "enum": ["Lulus", "Tidak Lulus"] }
+      },
+      "required": ["student_name", "tingkat", "kelas", "score", "submitted_at"]
+    },
+    "Progress": {
+      "title": "Exam Progress",
+      "description": "Real-time progress of a student currently taking the exam.",
+      "type": "object",
+      "properties": {
+        "student_name": { "type": "string" },
+        "tingkat": { "type": "string" },
+        "kelas": { "type": "string" },
+        "packet": { "type": "string" },
+        "status": { "type": "string" },
+        "answers_json": { "type": "string" },
+        "last_updated": { "type": "string", "format": "date-time" },
+        "time_left": { "type": "number" },
+        "warning_count": { "type": "number" }
+      },
+      "required": ["student_name", "tingkat", "kelas", "packet"]
+    },
+    "Settings": {
+      "title": "Admin Settings",
+      "description": "Global configuration for the exam system.",
+      "type": "object",
+      "properties": {
+        "exam_title": { "type": "string" },
+        "exam_subtitle": { "type": "string" },
+        "questions_per_packet": { "type": "number" },
+        "duration": { "type": "number" },
+        "exam_date": { "type": "string" },
+        "kkm_vii": { "type": "number" },
+        "kkm_viii": { "type": "number" },
+        "kkm_ix": { "type": "number" },
+        "bobot_nilai": { "type": "number" }
+      }
+    },
+    "Question": {
+      "title": "Exam Question",
+      "description": "A question in the exam bank.",
+      "type": "object",
+      "properties": {
+        "tingkat": { "type": "string" },
+        "kategori": { "type": "string" },
+        "type": { "type": "string", "enum": ["PG", "BS", "Cocok"] },
+        "question": { "type": "string" },
+        "image_url": { "type": "string" },
+        "options": { "type": "array" },
+        "correct_answer": { "type": "string" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "Student": {
+      "title": "Student Data",
+      "description": "Registered students who can take the exam.",
+      "type": "object",
+      "properties": {
+        "nisn": { "type": "string" },
+        "name": { "type": "string" },
+        "tingkat": { "type": "string" },
+        "kelas": { "type": "string" }
+      },
+      "required": ["nisn", "name", "tingkat", "kelas"]
+    }
+  },
+  "firestore": {
+    "/results/{resultId}": {
+      "schema": "Result",
+      "description": "Collection of completed exam results."
+    },
+    "/progress/{progressId}": {
+      "schema": "Progress",
+      "description": "Active exam sessions."
+    },
+    "/settings/general": {
+      "schema": "Settings",
+      "description": "Global system settings."
+    },
+    "/questions/{questionId}": {
+      "schema": "Question",
+      "description": "Bank of exam questions."
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Registered students."
+    }
+  }
+}
